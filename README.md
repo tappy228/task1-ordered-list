@@ -7,9 +7,20 @@
 - Время: `O(n)`.
 - Дополнительная память: `O(1)`.
 
-Для запуска нужен компилятор C++17 или новее:
+## Сборка программы
 
 ```sh
-g++ -std=c++17 task1.cpp -o task1
-./task1
+cmake -S . -B build
+cmake --build build
+./build/task1
+```
+
+## Запуск Google Test
+
+При первой сборке CMake загружает Google Test из официального репозитория.
+
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
