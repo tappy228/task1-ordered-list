@@ -14,15 +14,18 @@ void insertSorted(Node*& head, int value) {
 
     // Ищем место вставки, проходя по списку только один раз.
     Node* current = head;
+    // Равные значения пропускаем, чтобы новый узел оказался после них.
     while (current->next != nullptr && current->next->value <= value) {
         current = current->next;
     }
 
+    // Вставляем новый узел между текущим и следующим узлом.
     newNode->next = current->next;
     current->next = newNode;
 }
 
 void printList(const Node* head) {
+    // Читаем список до nullptr — признака конца списка.
     while (head != nullptr) {
         std::cout << head->value;
         if (head->next != nullptr) {
@@ -35,6 +38,7 @@ void printList(const Node* head) {
 
 void deleteList(Node*& head) {
     while (head != nullptr) {
+        // Сохраняем адрес следующего узла до удаления текущего.
         Node* nextNode = head->next;
         delete head;
         head = nextNode;

@@ -6,6 +6,7 @@
 
 namespace {
 
+// Создаёт список из заданных значений для тестов.
 Node* makeList(const std::vector<int>& values) {
     Node* head = nullptr;
     Node* tail = nullptr;
@@ -23,6 +24,7 @@ Node* makeList(const std::vector<int>& values) {
     return head;
 }
 
+// Собирает значения узлов в вектор для сравнения ожидаемого результата.
 std::vector<int> listValues(const Node* head) {
     std::vector<int> values;
     while (head != nullptr) {
@@ -37,6 +39,7 @@ std::vector<int> listValues(const Node* head) {
 TEST(InsertSortedTest, InsertsIntoEmptyList) {
     Node* head = nullptr;
 
+    // В пустом списке новый узел становится первым и единственным.
     insertSorted(head, 5);
 
     ASSERT_NE(head, nullptr);
@@ -48,6 +51,7 @@ TEST(InsertSortedTest, InsertsIntoEmptyList) {
 TEST(InsertSortedTest, InsertsAtBeginning) {
     Node* head = makeList({2, 4, 6});
 
+    // Значение меньше первого узла должно стать новым началом списка.
     insertSorted(head, 1);
 
     EXPECT_EQ(listValues(head), (std::vector<int>{1, 2, 4, 6}));
@@ -57,6 +61,7 @@ TEST(InsertSortedTest, InsertsAtBeginning) {
 TEST(InsertSortedTest, InsertsInMiddle) {
     Node* head = makeList({1, 3, 5, 7});
 
+    // Новое значение должно попасть между 3 и 5.
     insertSorted(head, 4);
 
     EXPECT_EQ(listValues(head), (std::vector<int>{1, 3, 4, 5, 7}));
@@ -66,6 +71,7 @@ TEST(InsertSortedTest, InsertsInMiddle) {
 TEST(InsertSortedTest, InsertsAtEnd) {
     Node* head = makeList({1, 3, 5});
 
+    // Значение больше последнего узла должно попасть в конец списка.
     insertSorted(head, 8);
 
     EXPECT_EQ(listValues(head), (std::vector<int>{1, 3, 5, 8}));
@@ -77,6 +83,7 @@ TEST(InsertSortedTest, KeepsExistingEqualNodesBeforeNewNode) {
     Node* firstEqual = head->next;
     Node* secondEqual = firstEqual->next;
 
+    // Проверяем, что два старых узла со значением 4 сохраняют порядок.
     insertSorted(head, 4);
 
     EXPECT_EQ(head->next, firstEqual);
