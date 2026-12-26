@@ -1,48 +1,30 @@
 #include "linked_list.h"
-
 #include <iostream>
+#include <sstream>
+#include <string>
 
 int main() {
-    Node* head = nullptr;
-    int count;
-
-    // Количество нужно только для чтения исходного списка.
-    std::cout << "Введите количество элементов списка: ";
-    if (!(std::cin >> count) || count < 0) {
-        return 0;
+    List list;
+    std::cout << "Введите упорядоченный список через пробел:\n";
+    std::string line;
+    if (!std::getline(std::cin, line)) {
+        return 1;
     }
 
-    // Список формируется в том же порядке, в котором введены значения.
-    std::cout << "Введите элементы списка по возрастанию: ";
-    Node* tail = nullptr;
-    for (int i = 0; i < count; ++i) {
-        int value;
-        if (!(std::cin >> value)) {
-            // При ошибке ввода удаляем уже созданные узлы.
-            deleteList(head);
-            return 0;
-        }
-
-        Node* newNode = new Node{value, nullptr};
-        if (head == nullptr) {
-            head = newNode;
-        } else {
-            // Добавляем узел в конец, используя указатель tail.
-            tail->next = newNode;
-        }
-        tail = newNode;
+    std::istringstream input(line);
+    if (!list.readSorted(input)) {
+        std::cerr << "Нужны целые числа в порядке неубывания.\n";
+        return 1;
     }
 
-    int value;
     std::cout << "Введите элемент для вставки: ";
-    if (std::cin >> value) {
-        // Вставляем новое значение с сохранением сортировки списка.
-        insertSorted(head, value);
-        std::cout << "Результат: ";
-        printList(head);
+    int value;
+    if (!(std::cin >> value)) {
+        std::cerr << "Ожидалось целое число.\n";
+        return 1;
     }
 
-    // Освобождаем память перед завершением программы.
-    deleteList(head);
-    return 0;
+    list.insertSorted(value);
+    std::cout << "Результат: ";
+    list.print();
 }
